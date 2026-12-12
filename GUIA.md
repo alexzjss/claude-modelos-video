@@ -4,20 +4,24 @@ Este projeto gera, por código, todos os vídeos da série "Um dia numa startup"
 
 ---
 
-## 1. Antes de tudo: salve o projeto
+## 1. Começando numa máquina ou sessão nova
 
-As sessões do Claude Code na nuvem são **temporárias**. Quando a sessão acaba, a máquina é apagada junto com os arquivos. Para reaproveitar o projeto, guarde uma cópia:
+O projeto está no GitHub (`alexzjss/claude-modelos-video`). Abra a sessão com esse repositório e rode:
 
-- **Opção A (recomendada): GitHub.** Crie um repositório privado vazio (ex.: `claude-modelos-video`) e peça nesta sessão ou numa próxima: *"sobe o projeto pro repositório X"*. Nas próximas sessões, é só escolher esse repositório ao abrir.
-- **Opção B: zip.** Baixe o `projeto-claude-modelos-video.zip` (na pasta `out/`) e, numa sessão futura, envie o zip e peça: *"descompacta e continua o projeto"*.
+```bash
+./scripts/setup.sh            # npm install, dependências Python, trilhas e type-check
+./scripts/instalar-skills.sh  # skills do Remotion e video-shotcraft (de terceiros, baixadas da fonte)
+```
 
-O zip leva tudo que é preciso, menos a pasta `node_modules` (reinstalada com `npm install`).
+Os vídeos finais (`out/`) não ficam no repositório (são pesados); gere de novo com `./scripts/render-tudo.sh`. Outra opção: o zip do projeto, descompactado numa sessão nova.
+
+Antes de pedir algo, leia `docs/PEDIDOS.md` (pedidos prontos e a checklist de perguntas) e a skill do projeto em `.claude/skills/serie-startup/SKILL.md`.
 
 ---
 
 ## 2. Como pedir numa sessão nova
 
-Abra a sessão com o repositório (ou o zip) e cole um destes pedidos, adaptando:
+Cole um destes pedidos, adaptando (mais opções em `docs/PEDIDOS.md`):
 
 **Novo episódio no mesmo estilo**
 > Lê o GUIA.md e o CLAUDE.md do projeto. Quero um novo vídeo da série sobre [TEMA]. Antes de criar, me dá opções de roteiro, duração, visual e final pra eu escolher. Mantém o estilo de cartas, papel e stop-motion.
@@ -52,6 +56,10 @@ src/
   Bastidores.tsx    bônus em modo terminal e capas
   stems.ts          dados reais das camadas da trilha (gerado pelo Python)
   Root.tsx          lista de todas as composições
+legendas/           legendas e posts (Instagram/TikTok e LinkedIn) de cada vídeo
+docs/               PEDIDOS.md (pedidos prontos e checklist) e FONTES.md
+scripts/            setup, instalar-skills, trilhas, render-tudo e negrito-unicode (LinkedIn)
+.claude/skills/     skill do projeto: serie-startup
 music/
   make_music.py     sintetiza a trilha principal e as trilhas de cada corte/vídeo extra
   normalize.sh      ajusta o volume para -14 LUFS (padrão de redes sociais)

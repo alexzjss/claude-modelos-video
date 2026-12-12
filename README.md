@@ -1,54 +1,28 @@
-# Remotion video
+# Um dia numa startup
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Série de vídeos verticais (1080×1920) que explica os modelos do Claude (Haiku, Sonnet, Opus, Fable e Mythos) com cartas colecionáveis, desenho à mão em stop-motion e trilha 100% sintetizada. Feito com **Claude Code**: animações em React + [Remotion](https://remotion.dev), música e efeitos em Python.
 
-Welcome to your Remotion project!
-
-## Commands
-
-**Install Dependencies**
-
-```console
-npm i --loglevel=error
+## Começar
+```bash
+./scripts/setup.sh             # dependências, trilhas e type-check
+./scripts/instalar-skills.sh   # skills de terceiros (Remotion, video-shotcraft)
+npx remotion studio            # editor visual
+./scripts/render-tudo.sh       # todos os vídeos, capas e carrossel em out/
 ```
+Requisitos: Node 20.19+/22.13+, Python 3 (numpy e scipy), ffmpeg.
 
-**Start Preview**
+## Mapa
+| Pasta | O que tem |
+|---|---|
+| `src/` | cenas, componentes e composições (veja `src/Root.tsx`) |
+| `music/` | `make_music.py` (trilha e efeitos), `normalize.sh` (-14 LUFS) |
+| `legendas/` | legendas e posts de cada vídeo |
+| `docs/` | pedidos prontos, checklist de perguntas, fontes |
+| `scripts/` | setup, skills, trilhas, render e utilitários |
+| `.claude/skills/serie-startup/` | skill que ensina o Claude a criar novos episódios |
+| `GUIA.md` / `CLAUDE.md` | guia técnico completo e regras do projeto |
 
-```console
-npm run dev
-```
+## Vídeos
+Principal (~64s), 5 cortes por modelo (~20s), Parte 6 (o time completo), Bastidores (modo terminal), carrossel 1080×1350 e capas.
 
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Os exemplos e barras nos vídeos são ilustrativos. O acesso ao Mythos é restrito a organizações verificadas.

@@ -1,6 +1,7 @@
 # Série "Um dia numa startup" (Remotion + Python)
 
-Leia `GUIA.md` antes de mexer: estrutura, comandos e cuidados.
+Leia `GUIA.md` antes de mexer (estrutura, comandos, cuidados) e use a skill `serie-startup` (`.claude/skills/serie-startup`). Pedidos prontos e checklist de perguntas: `docs/PEDIDOS.md`. Legendas ficam em `legendas/`.
+Primeira vez na máquina: `./scripts/setup.sh` e `./scripts/instalar-skills.sh`.
 
 ## Como trabalhar com o dono do projeto
 - Fale em português (PT-BR).
@@ -16,4 +17,4 @@ Leia `GUIA.md` antes de mexer: estrutura, comandos e cuidados.
 - Tempos dos vídeos são espelhados em `music/make_music.py`. Mudou um, mude o outro e gere as trilhas de novo.
 - Volume final: -14 LUFS (`music/normalize.sh`).
 - Render sempre com `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
-- Entregas vão para `out/`. Rode `npx tsc --noEmit` antes de renderizar.
+- Entregas vão para `out/` (ignorada pelo git); legendas e posts vão para `legendas/` (versionadas). Rode `npx tsc --noEmit` antes de renderizar.
